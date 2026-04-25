@@ -1,0 +1,4 @@
+npm install sharp
+npx depcheck
+
+Add the Icons: You need to put two square PNG images named icon-192x192.png and icon-512x512.png into your public folder. You can use your green "M" logo for this
