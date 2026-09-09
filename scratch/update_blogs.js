@@ -1,0 +1,1227 @@
+import fs from 'fs';
+import path from 'path';
+
+const blogs = [
+  {
+    id: "blog-1",
+    slug: "preventive-health-checkup-guide",
+    title: "Complete Preventive Health Checkup: Tests, Benefits, Frequency, and Full Guide",
+    category: "Preventive Healthcare",
+    excerpt: "Most chronic health conditions develop silently without obvious warning signs. Discover what is included in a 69-parameter preventive checkup, age-specific screening schedules, and why routine diagnostics save lives.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Souvik Mahapatra",
+      qualification: "MBBS",
+      specialty: "General Physician & Preventive Healthcare"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "9 min read",
+    image: "/hospital-building.jpg",
+    imageAlt: "Physician reviewing preventive health checkup reports and diagnostic parameters with a patient",
+    featured: true,
+    active: true,
+    primaryKeyword: "preventive health checkup",
+    secondaryKeywords: [
+      "full body preventive health checkup",
+      "what is included in preventive health checkup",
+      "annual health screening guide",
+      "preventive blood test packages",
+      "full body checkup parameters"
+    ],
+    searchIntent: "Commercial Investigation + Informational",
+    targetAudience: "Adults aged 28–65, working professionals, individuals with family medical histories, and caregivers planning annual family health checkups.",
+    keyTakeaways: [
+      "Silent Progression: Chronic conditions like atherosclerosis, prediabetes, and fatty liver often develop over years with zero outward symptoms.",
+      "Comprehensive Coverage: An effective checkup evaluates 8 vital body systems across 69 blood and cardiac parameters.",
+      "Optimal Frequency: Annual screening for adults over 30; every 6 months for individuals with established metabolic or cardiovascular risks.",
+      "Pre-Test Preparation: Requires 10–12 hours of overnight fasting with plain water hydration for accurate lipid and glucose values.",
+      "Tax Incentive: Up to ₹5,000 in annual expenses can be claimed under Section 80D of the Income Tax Act."
+    ],
+    tableOfContents: [
+      { id: "what-is-preventive-care", title: "What Is a Preventive Health Checkup?" },
+      { id: "essential-tests-included", title: "Essential Tests Included in a 69-Parameter Checkup" },
+      { id: "frequency-by-age", title: "How Often Should You Get a Checkup? (Age Breakdown)" },
+      { id: "economic-roi", title: "The Economic ROI of Prevention: Why Checkups Save Lakhs" },
+      { id: "how-to-prepare", title: "How to Prepare for Your Checkup: Pre-Test Rules" }
+    ],
+    cta: {
+      badge: "69 Parameters Included",
+      headline: "Take Control of Your Health with Complete Diagnostics",
+      description: "Book our doctor-verified Complete Health Checkup with free doorstep sample collection, same-day digital reporting, and medical review.",
+      buttonText: "Book Complete Checkup (₹1,999)",
+      buttonUrl: "/test/complete-health-checkup",
+      secondaryText: "View All Packages",
+      secondaryUrl: "/find-a-test"
+    },
+    externalLink: {
+      text: "preventive health habits discussed on the Young India Show",
+      url: "https://www.youtube.com/@youngindiashow",
+      note: "Explore expert panel discussions on health literacy and preventive habits for high-performing professionals."
+    },
+    faqs: [
+      {
+        question: "Can a full body preventive checkup detect all diseases?",
+        answer: "While no single test detects every condition, a 69-parameter comprehensive panel identifies the underlying biochemical precursors for over 85% of common non-communicable diseases, including heart disease, diabetes, renal dysfunction, fatty liver, and anemia."
+      },
+      {
+        question: "Is home blood sample collection as accurate as hospital testing?",
+        answer: "Yes. When collected by certified phlebotomists using sterile vacuum containers and transported under strict cold-chain protocols, home-collected samples maintain identical diagnostic accuracy to samples drawn in hospital laboratories."
+      },
+      {
+        question: "Can I claim tax deductions for preventive health checkups in India?",
+        answer: "Yes. Under Section 80D of the Indian Income Tax Act, you can claim a deduction of up to ₹5,000 annually for preventive health checkups for yourself, your spouse, dependent children, and parents."
+      }
+    ],
+    content: `
+<p>Most serious health conditions do not begin with sudden, dramatic symptoms. Chronic conditions such as atherosclerosis, type 2 diabetes, chronic kidney disease, and non-alcoholic fatty liver disease develop quietly over years. By the time noticeable symptoms like chest tightness, chronic fatigue, or shortness of breath arise, underlying organ strain is often already advanced.</p>
+
+<p>A <strong>preventive health checkup</strong> is a structured series of diagnostic medical tests, vital evaluations, and biomarker analyses designed to identify subtle physiological shifts before they progress into clinical illness.</p>
+
+<h2 id="what-is-preventive-care">What Is a Preventive Health Checkup?</h2>
+<p>Unlike a diagnostic visit conducted when you already feel unwell, a preventive checkup evaluates baseline health when you feel completely normal. According to the World Health Organization (WHO) and the Indian Council of Medical Research (ICMR), non-communicable diseases (NCDs)—including cardiovascular conditions, diabetes, and respiratory illnesses—account for over 60% of all fatalities in India. More than 70% of these conditions can be mitigated or reversed if metabolic dysfunctions are identified at an asymptomatic stage.</p>
+
+<h2 id="essential-tests-included">Essential Tests Included in a 69-Parameter Checkup</h2>
+<p>A medically robust checkup must not be a superficial snapshot. It should provide a deep, multi-organ profile evaluating vital biochemical markers:</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">Organ System / Panel</th>
+        <th class="p-3 border border-slate-200">Parameters Included</th>
+        <th class="p-3 border border-slate-200">Clinical Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Lipid Advanced Profile</td>
+        <td class="p-3 border border-slate-200">Total Cholesterol, HDL, LDL Direct, VLDL, Triglycerides, TC/HDL Ratio</td>
+        <td class="p-3 border border-slate-200">Evaluates 10-year risk of arterial plaque buildup and cardiovascular strain.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Diabetes Profile</td>
+        <td class="p-3 border border-slate-200">HbA1c (Glycated Hemoglobin), Average Blood Glucose (ABG)</td>
+        <td class="p-3 border border-slate-200">Measures 90-day average blood sugar; detects prediabetes years before symptoms.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Liver Extended (LFT)</td>
+        <td class="p-3 border border-slate-200">SGOT (AST), SGPT (ALT), Bilirubin (Total/Direct/Indirect), Albumin, Globulin</td>
+        <td class="p-3 border border-slate-200">Detects hepatic cellular strain, bile clearance, and early fatty liver inflammation.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Kidney Advanced (KFT)</td>
+        <td class="p-3 border border-slate-200">Serum Creatinine, Blood Urea Nitrogen (BUN), BUN/Creatinine Ratio, Uric Acid</td>
+        <td class="p-3 border border-slate-200">Measures glomerular filtration rate and renal waste-filtration capacity.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Thyroid Advanced</td>
+        <td class="p-3 border border-slate-200">Total T3, Total T4, Ultrasensitive TSH (UTSH)</td>
+        <td class="p-3 border border-slate-200">Uncovers underlying hypothyroidism or hyperthyroidism affecting energy and metabolism.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Cardiac Risk Markers</td>
+        <td class="p-3 border border-slate-200">Lipoprotein(a), Apolipoprotein A1 & B, High-Sensitivity CRP (hs-CRP)</td>
+        <td class="p-3 border border-slate-200">Measures atherogenic particles and low-grade vascular inflammation.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Vitamin Profile</td>
+        <td class="p-3 border border-slate-200">25-OH Vitamin D (Total), Vitamin B-12</td>
+        <td class="p-3 border border-slate-200">Identifies widespread micronutrient deficiencies causing chronic fatigue and bone loss.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Complete Blood Count (CBC)</td>
+        <td class="p-3 border border-slate-200">28 Parameters: Hemoglobin, Total WBC, Platelets, MCV, Neutrophils, Lymphocytes</td>
+        <td class="p-3 border border-slate-200">Evaluates oxygen-carrying capacity, immune competence, and clotting factors.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">12-Lead ECG Test</td>
+        <td class="p-3 border border-slate-200">Resting electrical cardiac tracing</td>
+        <td class="p-3 border border-slate-200">Detects electrical conduction delays, arrhythmias, and signs of past silent ischemia.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="frequency-by-age">How Often Should You Get a Checkup? (Age Breakdown)</h2>
+<ul>
+  <li><strong>In Your 20s (Every 2 Years):</strong> Establish personal biological baselines for blood pressure, fasting glucose, lipid ratios, and essential vitamins (D3 and B12).</li>
+  <li><strong>In Your 30s (Annually):</strong> Metabolic rates shift and cumulative stress increases. Routine annual monitoring of HbA1c, LFT, KFT, and resting ECG is critical for early risk detection.</li>
+  <li><strong>In Your 40s (Annually with Advanced Markers):</strong> Add advanced cardiac risk markers (ApoB, hs-CRP) and bone mineral density evaluations.</li>
+  <li><strong>Age 50 and Above (Every 6 to 12 Months):</strong> Intensive geriatric longevity screening focusing on renal filtration, cardiac reserve, bone density (DEXA), and continuous vitals monitoring.</li>
+</ul>
+
+<h2 id="economic-roi">The Economic ROI of Prevention: Why Checkups Save Lakhs</h2>
+<p>Ignoring health risks is significantly more expensive than monitoring them. Managing end-stage heart disease or advanced diabetic complications requires substantial financial resources and emotional distress. By comparison, investing in an annual checkup or enrolling in structured individual healthcare memberships provides year-round security for a fraction of the cost.</p>
+
+<h2 id="how-to-prepare">How to Prepare for Your Checkup: Pre-Test Rules</h2>
+<ul>
+  <li><strong>Fasting:</strong> Fast for 10–12 hours overnight. Do not consume tea, coffee, milk, or breakfast before your blood draw.</li>
+  <li><strong>Hydration:</strong> Drink plain water freely. Staying well-hydrated makes sample collection easier and ensures accurate kidney function readings.</li>
+  <li><strong>Medication:</strong> Take essential blood pressure medications as advised by your physician, but consult your doctor regarding morning insulin or diabetic tablets.</li>
+  <li><strong>Avoid Alcohol & Heavy Exercise:</strong> Refrain from alcohol consumption and intense workouts for 24 hours prior to testing, as both temporarily alter liver enzymes and uric acid levels.</li>
+</ul>
+    `
+  },
+  {
+    id: "blog-2",
+    slug: "heart-health-checkup-guide",
+    title: "Comprehensive Heart Health Checkup: Tests, ECG & Early Risk Markers",
+    category: "Heart Health",
+    excerpt: "Learn what tests are included in a comprehensive cardiac risk checkup. From doorstep 12-lead ECGs to ApoB and hs-CRP markers, detect heart attack risks before symptoms begin.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Ritwika Saha",
+      qualification: "MBBS, MD Pharmacology",
+      specialty: "Critical Care & Clinical Pharmacology"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "10 min read",
+    image: "/Heart_prevention.png",
+    imageAlt: "Cardiac risk assessment and heart health diagnostic testing concept with ECG tracing",
+    featured: false,
+    active: true,
+    primaryKeyword: "heart health checkup",
+    secondaryKeywords: [
+      "complete heart checkup tests",
+      "cardiac risk assessment package",
+      "early heart disease screening",
+      "cardiac markers blood test",
+      "ecg test at home"
+    ],
+    searchIntent: "Commercial Investigation + Informational",
+    targetAudience: "Adults aged 30+, individuals with sedentary jobs, smokers, patients with family histories of premature coronary artery disease, and high-stress professionals.",
+    keyTakeaways: [
+      "Silent Onset: In nearly 50% of sudden cardiac events, the first symptom is the cardiac arrest itself; early screening is vital.",
+      "4 Diagnostic Layers: Electrical rhythm (ECG), hemodynamic load (Blood Pressure), atherogenic particles (ApoB), and vascular inflammation (hs-CRP).",
+      "ApoB Superiority: Measuring Apolipoprotein B provides a more accurate count of plaque-causing particles than standard LDL cholesterol alone.",
+      "Inflammation Metric: An hs-CRP reading above 3.0 mg/L indicates elevated cardiovascular risk requiring immediate clinical review."
+    ],
+    tableOfContents: [
+      { id: "why-cardiac-screening", title: "Why Early Cardiac Screening Saves Lives" },
+      { id: "four-tier-cardiac-eval", title: "The 4-Tier Cardiac Diagnostic Framework" },
+      { id: "understanding-hscrp", title: "High-Sensitivity CRP (hs-CRP) Explained" },
+      { id: "early-warning-signs", title: "Subtle Early Warning Signs to Watch For" },
+      { id: "young-adults-risk", title: "Why Cardiac Events Are Rising in Young Adults" }
+    ],
+    cta: {
+      badge: "Portable Doorstep Screening",
+      headline: "Monitor Your Heart Health Conveniently at Home",
+      description: "Book our Heart Checkup at Home including a 12-lead ECG, Blood Pressure check, Blood Sugar test, and Pulse Rate monitoring.",
+      buttonText: "Book Heart Checkup (₹499)",
+      buttonUrl: "/test/heart-checkup-at-home",
+      secondaryText: "Cardiac Protection Program",
+      secondaryUrl: "/services/heart-attack-prevention"
+    },
+    externalLink: {
+      text: "cardiac risk factors discussed on the Young India Show",
+      url: "https://www.youtube.com/@youngindiashow",
+      note: "Watch clinical interviews exploring sudden cardiac arrest trends among young urban professionals."
+    },
+    faqs: [
+      {
+        question: "Is an ECG test alone sufficient to prove my heart is 100% healthy?",
+        answer: "No. An ECG evaluates electrical rhythm and active resting ischemia, but does not measure cholesterol plaque buildup inside coronary arteries. A complete evaluation combines an ECG with blood biomarkers (lipid profile, hs-CRP, ApoB, and blood glucose)."
+      },
+      {
+        question: "What is the difference between an ECG and a 2D Echocardiogram?",
+        answer: "An ECG measures electrical conductivity via surface electrodes. An Echocardiogram is an ultrasound that visualizes the physical heart valves, muscle wall thickness, chamber sizes, and pumping efficiency (ejection fraction)."
+      },
+      {
+        question: "How do I book a heart checkup at home?",
+        answer: "Mission100 provides a specialized Heart Checkup at Home (₹499) that brings a medical-grade portable 12-lead ECG machine, blood pressure monitor, and blood glucose check directly to your doorstep."
+      }
+    ],
+    content: `
+<p>Cardiovascular disease remains the leading cause of mortality worldwide. In India, cardiovascular events occur on average a decade earlier than in Western populations, frequently affecting individuals in their 30s and 40s.</p>
+
+<p>The traditional practice of waiting for warning symptoms like severe angina (chest pain) or shortness of breath is fundamentally flawed: in nearly 50% of sudden cardiac events, the first symptom is the cardiac arrest itself. Early preventive screening through a structured <strong>heart health checkup</strong> provides the biological data necessary to detect arterial inflammation, electrical irregularities, and plaque vulnerabilities long before an emergency occurs.</p>
+
+<h2 id="why-cardiac-screening">Why Early Cardiac Screening Saves Lives</h2>
+<p>Atherosclerosis—the narrowing and hardening of arteries caused by cholesterol plaques—develops silently over decades. Routine screening identifies whether your blood vessels are experiencing active inflammatory strain, giving you the power to reverse risk factors through lifestyle and medical intervention.</p>
+
+<h2 id="four-tier-cardiac-eval">The 4-Tier Cardiac Diagnostic Framework</h2>
+<p>A comprehensive preventive heart evaluation evaluates four distinct biological layers:</p>
+
+<ul>
+  <li><strong>1. 12-Lead Resting ECG:</strong> Records the electrical conduction of your heart muscle to detect silent ischemia, arrhythmias (like atrial fibrillation), and signs of prior asymptomatic heart attacks.</li>
+  <li><strong>2. Hemodynamic Blood Pressure Load:</strong> High blood pressure damages delicate arterial endothelial walls without causing headaches or dizziness. Maintaining blood pressure under 120/80 mmHg is critical for cardiac preservation.</li>
+  <li><strong>3. Atherogenic Particle Load (ApoB & LDL):</strong> While standard tests measure LDL-C (weight of cholesterol), <strong>Apolipoprotein B (ApoB)</strong> counts the exact number of plaque-causing particles in circulation.</li>
+  <li><strong>4. Vascular Inflammation Markers (hs-CRP):</strong> High-sensitivity C-reactive protein measures low-grade arterial inflammation. Plaque in an inflamed artery is significantly more prone to rupturing and triggering an acute clot.</li>
+</ul>
+
+<h2 id="understanding-hscrp">High-Sensitivity CRP (hs-CRP) Explained</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">hs-CRP Level (mg/L)</th>
+        <th class="p-3 border border-slate-200">Cardiovascular Risk Status</th>
+        <th class="p-3 border border-slate-200">Recommended Clinical Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">&lt; 1.0 mg/L</td>
+        <td class="p-3 border border-slate-200 text-emerald-700 font-bold">Low Relative Risk</td>
+        <td class="p-3 border border-slate-200">Maintain healthy lifestyle; repeat annual screening.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">1.0 – 3.0 mg/L</td>
+        <td class="p-3 border border-slate-200 text-amber-700 font-bold">Moderate Relative Risk</td>
+        <td class="p-3 border border-slate-200">Implement dietary adjustments, stress reduction, and aerobic exercise.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">&gt; 3.0 mg/L</td>
+        <td class="p-3 border border-slate-200 text-red-700 font-bold">High Relative Risk</td>
+        <td class="p-3 border border-slate-200">Immediate clinical evaluation by a physician for cardiovascular management.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="early-warning-signs">Subtle Early Warning Signs to Watch For</h2>
+<ul>
+  <li><strong>Unexplained Exertional Fatigue:</strong> Getting unusually winded climbing a single flight of stairs.</li>
+  <li><strong>Epigastric Discomfort:</strong> Burning indigestion-like sensation in the upper abdomen that does not resolve with antacids.</li>
+  <li><strong>Radiating Heaviness:</strong> Pressure, squeezing, or dull ache radiating to the jaw, neck, left shoulder, or back.</li>
+  <li><strong>Palpitations or Lightheadedness:</strong> Sudden fluttering heartbeat accompanied by momentary dizziness.</li>
+</ul>
+
+<h2 id="young-adults-risk">Why Cardiac Events Are Rising in Young Adults</h2>
+<p>Cardiovascular admissions in adults under 45 have surged due to prolonged work stress elevating cortisol, sedentary desk routines impairing nitric oxide production, and inherited variants like <strong>Lipoprotein(a)</strong>, which are unaffected by diet alone.</p>
+    `
+  },
+  {
+    id: "blog-3",
+    slug: "how-to-reverse-prediabetes",
+    title: "How to Reverse Prediabetes: HbA1c Ranges, Diet & Reversal Plan",
+    category: "Diabetes & Metabolic Health",
+    excerpt: "Prediabetes is an extraordinary window of opportunity. Learn the diagnostic HbA1c ranges (5.7%-6.4%), insulin resistance biology, and an evidence-based 4-step reversal protocol.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Ayushi Gangwar",
+      qualification: "M.Sc (Food & Nutrition)",
+      specialty: "Clinical Nutrition & Diabetes Management"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "9 min read",
+    image: "/sugar-test.png",
+    imageAlt: "Prediabetes reversal strategy illustrating low-glycemic nutrition and continuous glucose monitoring",
+    featured: false,
+    active: true,
+    primaryKeyword: "how to reverse prediabetes",
+    secondaryKeywords: [
+      "prediabetes diet plan",
+      "prediabetes hba1c range",
+      "can prediabetes be cured permanently",
+      "reversing insulin resistance",
+      "continuous glucose monitoring prediabetes"
+    ],
+    searchIntent: "Informational + Commercial Investigation",
+    targetAudience: "Adults aged 25–60 with elevated fasting glucose (100–125 mg/dL) or HbA1c (5.7%–6.4%), individuals with abdominal adiposity, and patients with PCOS.",
+    keyTakeaways: [
+      "100% Reversible: Prediabetes is an early metabolic warning that can be reversed before permanent pancreatic beta-cell strain occurs.",
+      "Diagnostic Numbers: Defined by an HbA1c between 5.7% and 6.4%, or a Fasting Blood Glucose of 100–125 mg/dL.",
+      "Muscle as Glucose Sinks: Skeletal muscle clears over 75% of circulating glucose; resistance training is the most potent intervention.",
+      "Post-Meal Walking: A 10-minute walk after meals activates non-insulin-mediated glucose uptake, reducing glucose spikes by up to 30%."
+    ],
+    tableOfContents: [
+      { id: "what-is-prediabetes", title: "What Is Prediabetes?" },
+      { id: "diagnostic-thresholds", title: "Diagnostic Blood Sugar & HbA1c Ranges" },
+      { id: "why-insulin-resistance-happens", title: "Why Insulin Resistance Happens" },
+      { id: "four-step-reversal-plan", title: "The 4-Step Clinical Reversal Protocol" },
+      { id: "cgm-integration", title: "Continuous Glucose Monitoring (CGM) for Metabolic Health" }
+    ],
+    cta: {
+      badge: "Metabolic Optimization",
+      headline: "Master Your Glucose for Long-Term Vitality",
+      description: "Access Continuous Glucose Monitoring (CGM) sensor integration, HbA1c risk reduction, and personalized low-glycemic meal planning.",
+      buttonText: "Explore Metabolic Sugar Control",
+      buttonUrl: "/services/metabolic-sugar-control",
+      secondaryText: "Book HbA1c Test",
+      secondaryUrl: "/test/complete-health-checkup"
+    },
+    externalLink: {
+      text: "metabolic health and insulin resistance episodes on Young India Show",
+      url: "https://www.youtube.com/@youngindiashow",
+      note: "Explore video interviews with metabolic health researchers discussing practical Indian dietary swaps."
+    },
+    faqs: [
+      {
+        question: "How long does it take to reverse prediabetes?",
+        answer: "With adherence to low-glycemic nutrition, resistance training, and weight optimization, most patients see measurable reductions in fasting glucose within 4 to 6 weeks, and significant HbA1c normalization after 90 days."
+      },
+      {
+        question: "Can prediabetes return after being reversed?",
+        answer: "Yes. Reversing prediabetes restores cellular insulin sensitivity, but if sedentary routines and high-glycemic diets resume, insulin resistance will re-emerge."
+      },
+      {
+        question: "Are there noticeable symptoms of prediabetes?",
+        answer: "Most individuals experience zero symptoms. However, subtle indicators include dark velvety skin patches on the neck or armpits (acanthosis nigricans), post-meal sluggishness, and increased abdominal waist circumference."
+      }
+    ],
+    content: `
+<p>Being diagnosed with prediabetes can feel alarming, but medically, it represents an extraordinary window of opportunity. Unlike established Type 2 diabetes where significant pancreatic beta-cell dysfunction has occurred, <strong>prediabetes is highly reversible</strong>.</p>
+
+<p>Prediabetes is a state of intermediate hyperglycemia where your blood sugar levels are higher than normal, but not yet high enough to meet the clinical threshold for diabetes. With targeted, evidence-based lifestyle modifications, normal insulin sensitivity can be restored.</p>
+
+<h2 id="what-is-prediabetes">What Is Prediabetes?</h2>
+<p>When you consume carbohydrates, your digestive system breaks them down into glucose, which enters your bloodstream. In response, your pancreas secretes insulin to allow glucose into cells for energy. When cells become resistant to insulin signaling, glucose remains in the blood, leading to prediabetes.</p>
+
+<h2 id="diagnostic-thresholds">Diagnostic Blood Sugar & HbA1c Ranges</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">Classification</th>
+        <th class="p-3 border border-slate-200">Fasting Blood Sugar</th>
+        <th class="p-3 border border-slate-200">HbA1c Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-emerald-700">Normal Range</td>
+        <td class="p-3 border border-slate-200">&lt; 100 mg/dL</td>
+        <td class="p-3 border border-slate-200">&lt; 5.7%</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-amber-700">Prediabetes Range</td>
+        <td class="p-3 border border-slate-200">100 – 125 mg/dL</td>
+        <td class="p-3 border border-slate-200">5.7% – 6.4%</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-red-700">Type 2 Diabetes</td>
+        <td class="p-3 border border-slate-200">&ge; 126 mg/dL</td>
+        <td class="p-3 border border-slate-200">&ge; 6.5%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="why-insulin-resistance-happens">Why Insulin Resistance Happens</h2>
+<p>When cells are overloaded with excess circulating glucose—driven by refined flours, processed sugars, physical inactivity, chronic stress, and visceral abdominal fat—cell receptors become desensitized. The pancreas pumps out extra insulin to force clearance, creating hyperinsulinemia and progressive metabolic exhaustion.</p>
+
+<h2 id="four-step-reversal-plan">The 4-Step Clinical Reversal Protocol</h2>
+<ul>
+  <li><strong>1. Optimize Dietary Carbohydrates:</strong> Eliminate liquid sugars, consume fiber-rich vegetables before meals, and replace refined grains with millets and whole lentils.</li>
+  <li><strong>2. Build Skeletal Muscle Mass:</strong> Skeletal muscle handles over 75% of whole-body insulin-mediated glucose disposal. Perform resistance exercises 3 times weekly.</li>
+  <li><strong>3. Walk 10 Minutes After Meals:</strong> Post-meal muscle contraction drives glucose uptake through GLUT-4 transporters without requiring extra insulin.</li>
+  <li><strong>4. Reduce Visceral Fat by 5–7%:</strong> Losing just 4 to 6 kg of visceral abdominal fat reduces intra-organ fat surrounding the liver and pancreas, restoring natural beta-cell function.</li>
+</ul>
+
+<h2 id="cgm-integration">Continuous Glucose Monitoring (CGM) for Metabolic Health</h2>
+<p>Using a wearable CGM sensor through Mission100 allows you to visualize your exact real-time glycemic spikes after specific meals, stress events, and sleep cycles, empowering precision lifestyle adjustments.</p>
+    `
+  },
+  {
+    id: "blog-4",
+    slug: "how-to-read-blood-test-report",
+    title: "How to Read a Blood Test Report: CBC, LFT, KFT & Lipids Explained",
+    category: "Diagnostics",
+    excerpt: "Confused by lab results? A comprehensive medical guide to interpreting liver enzymes, kidney creatinine, hemoglobin, and lipid ratios with clear reference ranges.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Souvik Mahapatra",
+      qualification: "MBBS",
+      specialty: "General Physician & Patient Management"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "11 min read",
+    image: "/blood-cell.png",
+    imageAlt: "Medical guide on how to read pathology blood test reports and understand reference intervals",
+    featured: false,
+    active: true,
+    primaryKeyword: "how to read blood test report",
+    secondaryKeywords: [
+      "blood test parameters explained",
+      "understanding pathology report",
+      "cbc lft kft normal ranges",
+      "abnormal blood test results meaning",
+      "how to read lab report"
+    ],
+    searchIntent: "Informational",
+    targetAudience: "Anyone who has recently completed a blood test, routine health checkup, or annual diagnostic screening.",
+    keyTakeaways: [
+      "Reference Intervals: Represent statistical averages in 95% of healthy individuals; an out-of-range value requires clinical context.",
+      "CBC Insights: Hemoglobin reflects oxygen capacity; MCV distinguishes iron deficiency from B12 deficiency anemia.",
+      "Liver Enzymes (ALT/AST): Elevations indicate hepatic cell strain, fatty liver, or medication load before jaundice occurs.",
+      "Kidney Markers (Creatinine): Reflects glomerular filtration rate; high values suggest renal filtration load."
+    ],
+    tableOfContents: [
+      { id: "anatomy-of-lab-report", title: "Anatomy of a Pathology Lab Report" },
+      { id: "complete-blood-count", title: "Complete Blood Count (CBC) Explained" },
+      { id: "liver-function-test", title: "Liver Function Test (LFT) Breakdown" },
+      { id: "kidney-function-test", title: "Kidney Function Test (KFT / RFT) Metrics" },
+      { id: "lipid-panel-ratios", title: "Lipid Profile & Cardiovascular Ratios" }
+    ],
+    cta: {
+      badge: "NABL Quality Standards",
+      headline: "Explore 60+ Diagnostic Pathology Tests at Home",
+      description: "Schedule certified home sample collection across Delhi NCR with same-day digital reporting and complimentary doctor consultation.",
+      buttonText: "Find a Test",
+      buttonUrl: "/find-a-test",
+      secondaryText: "Book Complete Package",
+      secondaryUrl: "/test/complete-health-checkup"
+    },
+    externalLink: {
+      text: "health diagnostics and testing awareness on Young India Show",
+      url: "https://www.youtube.com/@youngindiashow",
+      note: "Watch health literacy and diagnostics discussions with leading medical experts."
+    },
+    faqs: [
+      {
+        question: "What does high SGPT/ALT mean if I don't drink alcohol?",
+        answer: "Elevated SGPT without alcohol consumption is most commonly caused by non-alcoholic fatty liver disease (NAFLD), visceral abdominal obesity, insulin resistance, or certain prescription medications."
+      },
+      {
+        question: "Why is my Total Cholesterol normal but Triglycerides high?",
+        answer: "Triglycerides reflect circulating fat derived directly from excess carbohydrates, sugars, and alcohol, whereas cholesterol is synthesized primarily by the liver. High triglycerides indicate metabolic strain even when total cholesterol appears acceptable."
+      },
+      {
+        question: "How can I get a doctor to verify my blood test report?",
+        answer: "Every diagnostic panel booked through Mission100 includes automatic review by an in-house medical practitioner. You can also consult our general physicians online via the website."
+      }
+    ],
+    content: `
+<p>Receiving a multi-page diagnostic blood report filled with medical abbreviations, scientific units, and flagged reference numbers can feel overwhelming. Many patients immediately search online for isolated parameters, causing unnecessary anxiety or misunderstanding.</p>
+
+<p>A blood test report is an internal snapshot of your physiology. Blood circulating through your heart, lungs, liver, kidneys, and digestive tract carries biochemical clues regarding organ function, cellular integrity, and metabolic balance.</p>
+
+<h2 id="anatomy-of-lab-report">Anatomy of a Pathology Lab Report</h2>
+<ul>
+  <li><strong>Parameter Name:</strong> The specific cell type or substance being measured (e.g., <em>Serum Creatinine</em>).</li>
+  <li><strong>Observed Value:</strong> Your measured biological level in this specific blood draw.</li>
+  <li><strong>Reference Interval:</strong> The statistical range observed in 95% of healthy individuals of your age and gender.</li>
+  <li><strong>Units:</strong> Scientific units such as mg/dL, g/dL, or U/L.</li>
+</ul>
+
+<h2 id="complete-blood-count">Complete Blood Count (CBC) Explained</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">CBC Marker</th>
+        <th class="p-3 border border-slate-200">Normal Range</th>
+        <th class="p-3 border border-slate-200">Clinical Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Hemoglobin (Hb)</td>
+        <td class="p-3 border border-slate-200">M: 13.5–17.5 | F: 12.0–15.5 g/dL</td>
+        <td class="p-3 border border-slate-200">Oxygen-carrying protein. Low values indicate anemia; high values suggest chronic dehydration.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Total WBC Count</td>
+        <td class="p-3 border border-slate-200">4,000 – 11,000 /mcL</td>
+        <td class="p-3 border border-slate-200">Immune defense cells. Elevated levels signal infection or systemic inflammation.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Platelet Count</td>
+        <td class="p-3 border border-slate-200">1.5 – 4.5 Lakh /mcL</td>
+        <td class="p-3 border border-slate-200">Blood clotting fragments. Low levels increase bruising and bleeding risks.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Mean Corpuscular Vol (MCV)</td>
+        <td class="p-3 border border-slate-200">80 – 100 fL</td>
+        <td class="p-3 border border-slate-200">Average RBC size. Low MCV = iron deficiency; High MCV = Vitamin B12 deficiency.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="liver-function-test">Liver Function Test (LFT) Breakdown</h2>
+<ul>
+  <li><strong>SGPT / ALT (7–56 U/L):</strong> Enzyme found primarily inside liver cells. Elevation is the most sensitive early marker for fatty liver (NAFLD) and medication strain.</li>
+  <li><strong>SGOT / AST (10–40 U/L):</strong> Present in liver and muscle tissue. An elevated AST/ALT ratio provides diagnostic clues regarding cellular strain.</li>
+  <li><strong>Total Bilirubin (0.2–1.2 mg/dL):</strong> Waste breakdown product of red blood cells. Elevated levels cause jaundice and suggest bile clearance issues.</li>
+  <li><strong>Serum Albumin (3.5–5.0 g/dL):</strong> Primary protein synthesized by the liver. Reflects nutritional and liver synthesis capacity.</li>
+</ul>
+
+<h2 id="kidney-function-test">Kidney Function Test (KFT / RFT) Metrics</h2>
+<ul>
+  <li><strong>Serum Creatinine (0.7–1.3 mg/dL):</strong> Waste breakdown product of muscle metabolism cleared by the kidneys. Elevated levels signal reduced filtration capacity.</li>
+  <li><strong>Blood Urea Nitrogen (BUN) (7–20 mg/dL):</strong> Nitrogen waste product of protein metabolism.</li>
+  <li><strong>Serum Uric Acid (3.5–7.2 mg/dL):</strong> Purine waste breakdown product. High levels can crystallize in joints, causing gout.</li>
+</ul>
+
+<h2 id="lipid-panel-ratios">Lipid Profile & Cardiovascular Ratios</h2>
+<p>Maintain Total Cholesterol &lt; 200 mg/dL, Direct LDL &lt; 100 mg/dL (or &lt; 70 mg/dL for high-risk patients), HDL &gt; 40 mg/dL (men) or &gt; 50 mg/dL (women), and Triglycerides &lt; 150 mg/dL. Keep your Total Cholesterol / HDL ratio under 3.5:1.</p>
+    `
+  },
+  {
+    id: "blog-5",
+    slug: "what-does-an-ecg-test-show",
+    title: "What Does an ECG Test Show? Normal vs. Abnormal Heart Readings",
+    category: "Heart Health",
+    excerpt: "Demystifying the P-Q-R-S-T electrical waveform. Learn what an ECG detects, from silent past heart attacks to arrhythmias, and how doorstep ECG testing works.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Ritwika Saha",
+      qualification: "MBBS, MD Pharmacology",
+      specialty: "Critical Care & Emergency Medicine"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "8 min read",
+    image: "/Heart_prevention.png",
+    imageAlt: "Normal vs abnormal electrocardiogram (ECG) waveform tracing and cardiac rhythm explanation",
+    featured: false,
+    active: true,
+    primaryKeyword: "what does an ecg test show",
+    secondaryKeywords: [
+      "ecg test results explained",
+      "ecg report reading basics",
+      "why doctor recommends ecg test",
+      "abnormal ecg causes",
+      "ecg test at home delhi"
+    ],
+    searchIntent: "Informational",
+    targetAudience: "Adults experiencing occasional chest tightness, palpitations, high blood pressure, or individuals undergoing pre-operative and annual cardiac health screenings.",
+    keyTakeaways: [
+      "Bioelectrical Tracing: Records the natural electrical wave traveling across the atria and ventricles during each heartbeat.",
+      "The P-Q-R-S-T Wave: P wave = atrial contraction; QRS spike = ventricular contraction; T wave = electrical recovery.",
+      "Conditions Detected: Arrhythmias, silent past heart attacks, conduction delays (AV blocks), and muscle enlargement from hypertension.",
+      "Painless & Rapid: Takes under 5 minutes, completely non-invasive, with zero electrical current transmitted into the body."
+    ],
+    tableOfContents: [
+      { id: "what-is-an-ecg", title: "What Is an Electrocardiogram (ECG)?" },
+      { id: "anatomy-pqrst", title: "Anatomy of the P-Q-R-S-T Waveform" },
+      { id: "conditions-detected", title: "What Medical Conditions Can an ECG Detect?" },
+      { id: "normal-vs-abnormal", title: "Normal vs. Abnormal ECG Readings Comparison" },
+      { id: "ecg-at-home", title: "How Doorstep ECG Testing Works" }
+    ],
+    cta: {
+      badge: "Doorstep ECG Service",
+      headline: "Check Your Heart's Electrical Health at Home",
+      description: "Receive a professional 12-lead ECG test at your doorstep in Delhi NCR with verified reporting and instant doctor review.",
+      buttonText: "Book Doorstep ECG (₹499)",
+      buttonUrl: "/test/heart-checkup-at-home",
+      secondaryText: "Cardiac Prevention Details",
+      secondaryUrl: "/services/heart-attack-prevention"
+    },
+    faqs: [
+      {
+        question: "Can a person have a normal ECG and still have heart disease?",
+        answer: "Yes. If coronary arteries have plaque buildup but blood flow is not acutely restricted at rest, a resting ECG may appear normal. This is why cardiologists evaluate resting ECGs alongside blood biomarkers like ApoB, LDL, and hs-CRP."
+      },
+      {
+        question: "Does an ECG test transmit electricity into the body?",
+        answer: "No. An ECG is completely passive and painless. Electrodes act purely as sensitive sensors that record the natural bioelectricity produced by your heart muscle."
+      },
+      {
+        question: "How should I prepare for an ECG test?",
+        answer: "Wear comfortable, loose-fitting clothing that allows easy access to your chest, wrists, and ankles. Avoid applying oily body lotions on your chest before the test."
+      }
+    ],
+    content: `
+<p>An Electrocardiogram (ECG or EKG) is one of the most fundamental, non-invasive, and rapid diagnostic tests in modern medicine. Every time your heart beats, a bioelectrical wave travels through your cardiac muscle tissue, causing the atria (upper chambers) and ventricles (lower chambers) to contract in precise synchronization.</p>
+
+<p>An ECG records these electrical signals via electrodes placed on your chest, arms, and legs, printing the activity as distinctive wave patterns on a graph.</p>
+
+<h2 id="what-is-an-ecg">What Is an Electrocardiogram (ECG)?</h2>
+<p>An ECG is a diagnostic tool that tracks the rate, rhythm, and electrical conduction pathways of your heart muscle. It takes just 3 to 5 minutes, is completely painless, and provides immediate clinical data.</p>
+
+<h2 id="anatomy-pqrst">Anatomy of the P-Q-R-S-T Waveform</h2>
+<ul>
+  <li><strong>P Wave:</strong> Atrial depolarization—the electrical signal spreading across the upper chambers, causing them to pump blood into the ventricles.</li>
+  <li><strong>QRS Complex:</strong> Ventricular depolarization—the large electrical spike triggering the muscular lower ventricles to contract and pump blood to the lungs and body.</li>
+  <li><strong>T Wave:</strong> Ventricular repolarization—the electrical recovery and recharging phase of the ventricles before the next beat.</li>
+  <li><strong>ST Segment:</strong> The flat line between the QRS and T wave. <strong>ST-segment elevation or depression</strong> is the single most critical marker of active cardiac ischemia or acute heart attack.</li>
+</ul>
+
+<h2 id="conditions-detected">What Medical Conditions Can an ECG Detect?</h2>
+<ul>
+  <li><strong>Arrhythmias:</strong> Tachycardia (&gt;100 BPM), Bradycardia (&lt;60 BPM), and Atrial Fibrillation (AFib).</li>
+  <li><strong>Heart Attack Scars:</strong> Pathological Q waves reveal permanent electrical scars left behind by past silent heart attacks.</li>
+  <li><strong>Left Ventricular Hypertrophy (LVH):</strong> Muscle wall thickening caused by chronic untreated high blood pressure.</li>
+  <li><strong>Electrolyte Abnormalities:</strong> Peaked T waves or prolonged QT intervals caused by potassium or calcium imbalances.</li>
+</ul>
+
+<h2 id="normal-vs-abnormal">Normal vs. Abnormal ECG Readings Comparison</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">ECG Parameter</th>
+        <th class="p-3 border border-slate-200">Normal Finding</th>
+        <th class="p-3 border border-slate-200">Abnormal Finding</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Rhythm</td>
+        <td class="p-3 border border-slate-200">Normal Sinus Rhythm</td>
+        <td class="p-3 border border-slate-200">Irregular baseline, missing P waves (AFib)</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Heart Rate</td>
+        <td class="p-3 border border-slate-200">60 – 100 BPM</td>
+        <td class="p-3 border border-slate-200">&lt; 60 BPM (Bradycardia) or &gt; 100 BPM (Tachycardia)</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">ST Segment</td>
+        <td class="p-3 border border-slate-200">Flat on baseline</td>
+        <td class="p-3 border border-slate-200">Elevated or depressed (Acute Ischemia)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="ecg-at-home">How Doorstep ECG Testing Works</h2>
+<p>Mission100's portable medical-grade 12-lead ECG technology allows certified technicians to perform resting ECG tests directly inside your home, eliminating clinical queues and delivering doctor-verified reports on the same day.</p>
+    `
+  },
+  {
+    id: "blog-6",
+    slug: "bone-density-dexa-scan-guide",
+    title: "Bone Density Test (DEXA): T-Scores, Osteoporosis & Prevention",
+    category: "Bone Health",
+    excerpt: "Bone loss occurs silently. Learn how gold-standard DEXA scans measure bone mineral density, what your T-score means, and how to stop osteopenia progression.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Souvik Mahapatra",
+      qualification: "MBBS",
+      specialty: "General Physician & Preventive Medicine"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "9 min read",
+    image: "/Bone-Testing.png",
+    imageAlt: "DEXA bone density scan and osteoporosis bone mineral density T-score comparison",
+    featured: false,
+    active: true,
+    primaryKeyword: "bone density test dexa scan",
+    secondaryKeywords: [
+      "t score bone density chart",
+      "osteoporosis symptoms and diagnosis",
+      "osteopenia vs osteoporosis",
+      "how to improve bone density",
+      "bone health checkup"
+    ],
+    searchIntent: "Commercial Investigation + Informational",
+    targetAudience: "Women aged 40+, post-menopausal women, senior citizens, individuals with chronic back pain, and family caregivers.",
+    keyTakeaways: [
+      "Silent Thinning: Osteoporosis causes zero pain until a fracture occurs; routine DEXA screening is the only early diagnostic method.",
+      "T-Score Cutoffs: Above -1.0 is Normal, -1.0 to -2.5 indicates Osteopenia, and -2.5 or lower indicates Osteoporosis.",
+      "The Mineral Triangle: Bone calcification requires the synergy of Vitamin D3 (absorption), Calcium (raw matrix), and Vitamin K2 (mineral binding).",
+      "Mechanical Loading: Resistance training and weight-bearing exercises stimulate osteoblast cells to deposit fresh bone mineral."
+    ],
+    tableOfContents: [
+      { id: "what-is-dexa-scan", title: "What Is a DEXA Bone Density Scan?" },
+      { id: "understanding-t-scores", title: "Decoding Your T-Score and Z-Score" },
+      { id: "osteopenia-vs-osteoporosis", title: "Osteopenia vs. Osteoporosis Differences" },
+      { id: "bone-preservation-strategies", title: "Evidence-Based Strategies to Preserve Bone Density" }
+    ],
+    cta: {
+      badge: "Skeletal Longevity",
+      headline: "Build a Strong Foundation for Lifelong Mobility",
+      description: "Explore Mission100's Bone Density & Skeletal Longevity program, fracture risk assessment, and Vitamin D/Calcium optimization.",
+      buttonText: "Explore Bone Strength Program",
+      buttonUrl: "/services/bone-strength",
+      secondaryText: "Elderly Care Membership",
+      secondaryUrl: "/individual-membership-plans/platinum-plan"
+    },
+    faqs: [
+      {
+        question: "If my blood calcium level is normal, does that mean my bones are strong?",
+        answer: "No. Your body strictly maintains blood calcium within a tight range. If dietary calcium or Vitamin D3 is deficient, the body leaches calcium directly out of your bones to maintain blood levels. Your bones can be osteoporotic even with normal blood calcium."
+      },
+      {
+        question: "At what age should women get their first DEXA scan?",
+        answer: "Guidelines recommend a baseline DEXA scan for post-menopausal women aged 50+ with risk factors, or all adults over 65."
+      },
+      {
+        question: "Can osteopenia be reversed?",
+        answer: "Yes. Osteopenia responds exceptionally well to targeted resistance exercise, optimized Vitamin D3 and calcium supplementation, and adequate dietary protein."
+      }
+    ],
+    content: `
+<p>Our skeleton is a dynamic, living organ system that undergoes continuous remodeling. Throughout childhood and early adulthood, your body constructs more bone tissue than it breaks down, reaching peak bone mass around age 28 to 30.</p>
+
+<p>After age 35, the biological balance gradually shifts. Bone resorption (breakdown) begins to outpace bone formation. Without proactive diagnostic monitoring and nutritional support, progressive bone mineral loss can silently weaken your skeletal framework, culminating in <strong>osteoporosis</strong>.</p>
+
+<h2 id="what-is-dexa-scan">What Is a DEXA Bone Density Scan?</h2>
+<p>A Dual-Energy X-ray Absorptiometry (DEXA / DXA) scan is the gold standard imaging test measuring grams of mineral per segment of bone, focusing on the lumbar spine and proximal hip.</p>
+
+<h2 id="understanding-t-scores">Decoding Your T-Score and Z-Score</h2>
+<ul>
+  <li><strong>Normal Bone Density (+1.0 to -1.0):</strong> Low 10-year fracture risk.</li>
+  <li><strong>Osteopenia (-1.0 to -2.5):</strong> Moderate bone thinning. This is the optimal window for dietary, exercise, and supplementation intervention.</li>
+  <li><strong>Osteoporosis (-2.5 and below):</strong> Significant loss of bone micro-architecture requiring clinical management.</li>
+</ul>
+
+<h2 id="osteopenia-vs-osteoporosis">Osteopenia vs. Osteoporosis Differences</h2>
+<p>Osteopenia is the reversible warning stage of bone loss. Osteoporosis represents established micro-architectural deterioration where minor slips or coughing can trigger vertebral compression fractures.</p>
+
+<h2 id="bone-preservation-strategies">Evidence-Based Strategies to Preserve Bone Density</h2>
+<ul>
+  <li><strong>The D3-Calcium-K2 Synergy:</strong> Vitamin D3 enhances intestinal calcium absorption; Vitamin K2 directs calcium into the bone matrix and away from blood vessels.</li>
+  <li><strong>Weight-Bearing Exercise:</strong> Walking, stair climbing, and resistance lifting stimulate osteoblast cells to deposit new bone matrix.</li>
+  <li><strong>Fall Prevention in Seniors:</strong> Install grab bars, remove tripping hazards, and maintain regular home doctor visits for elderly relatives.</li>
+</ul>
+    `
+  },
+  {
+    id: "blog-7",
+    slug: "vitamin-d-deficiency-symptoms-india",
+    title: "Vitamin D3 Deficiency in India: Symptoms, Blood Levels & Care",
+    category: "Nutrition",
+    excerpt: "Over 70% of urban Indians are Vitamin D deficient. Learn the hidden symptoms, why sunshine fails in cities, optimal ng/mL blood ranges, and clinical correction.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Shikha Sharma",
+      qualification: "M.Sc Nutrition Science",
+      specialty: "Clinical Nutrition & Dietetics"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "8 min read",
+    image: "/vitamins.png",
+    imageAlt: "Vitamin D3 synthesis and clinical deficiency testing chart",
+    featured: false,
+    active: true,
+    primaryKeyword: "vitamin d deficiency symptoms",
+    secondaryKeywords: [
+      "vitamin d deficiency in india",
+      "normal vitamin d levels in blood ng ml",
+      "vitamin d3 dosage for deficiency",
+      "low vitamin d fatigue bone pain",
+      "25 hydroxy vitamin d test"
+    ],
+    searchIntent: "Informational + Commercial Investigation",
+    targetAudience: "Urban professionals working indoors, vegetarians, individuals with chronic fatigue, and adults undergoing routine health checks.",
+    keyTakeaways: [
+      "Widespread Epidemic: Over 70% of urban Indians have sub-optimal Vitamin D3 levels due to air pollution, melanin pigmentation, and indoor work.",
+      "Hormonal Role: Regulates over 2,000 genes influencing immunity, bone calcification, and serotonin production.",
+      "Optimal Blood Level: Target 30 to 60 ng/mL on a 25-OH Vitamin D blood test for robust immune and skeletal defense.",
+      "Fat-Soluble Absorption: Vitamin D3 supplements must always be taken with fat-containing meals for proper intestinal uptake."
+    ],
+    tableOfContents: [
+      { id: "why-indians-are-deficient", title: "Why Sunlight Isn't Enough in Indian Cities" },
+      { id: "reference-ranges", title: "25-OH Vitamin D Blood Test Ranges Explained" },
+      { id: "seven-hidden-symptoms", title: "7 Subtle Signs of Chronic Vitamin D Deficiency" },
+      { id: "how-to-correct", title: "Safe, Evidence-Based Correction Protocols" }
+    ],
+    cta: {
+      badge: "Micronutrient Panel",
+      headline: "Fuel Your Body with Precision Nutrition & Vitamin Testing",
+      description: "Test your Vitamin D3, Vitamin B12, and mineral levels with Mission100's full-spectrum micronutrient screening.",
+      buttonText: "Check Nutrient Levels",
+      buttonUrl: "/services/Vitamins",
+      secondaryText: "Complete Health Package",
+      secondaryUrl: "/test/complete-health-checkup"
+    },
+    faqs: [
+      {
+        question: "Can I get enough Vitamin D from food alone?",
+        answer: "No. Natural foods contain minimal Vitamin D3. You would need unfeasible dietary quantities daily, making safe sunlight exposure and supplementation necessary."
+      },
+      {
+        question: "What is the difference between Vitamin D2 and Vitamin D3?",
+        answer: "Vitamin D3 (cholecalciferol) is the natural form synthesized in human skin and is up to 87% more effective at sustaining circulating blood levels compared to plant-derived Vitamin D2."
+      },
+      {
+        question: "How soon after taking supplements should I re-test my blood?",
+        answer: "Re-testing is recommended 8 to 12 weeks after completing a corrective supplementation protocol to confirm normalization."
+      }
+    ],
+    content: `
+<p>India is a tropical country blessed with abundant year-round sunshine. Yet, peer-reviewed clinical epidemiological studies consistently demonstrate that between <strong>70% and 85% of the Indian urban population is clinically deficient in Vitamin D3</strong>.</p>
+
+<p>Vitamin D is not merely a vitamin; it is a potent secosteroid hormone that regulates over 2,000 genes throughout the human body, governing calcium absorption, immune cell activation, and neurotransmitter balance.</p>
+
+<h2 id="why-indians-are-deficient">Why Sunlight Isn't Enough in Indian Cities</h2>
+<p>High atmospheric pollution (PM2.5 particles absorbing UVB wavelengths), melanin pigmentation in Indian skin requiring longer sun exposure, indoor desk jobs, and cultural clothing habits severely limit dermal Vitamin D synthesis.</p>
+
+<h2 id="reference-ranges">25-OH Vitamin D Blood Test Ranges Explained</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">25(OH)D Serum Level</th>
+        <th class="p-3 border border-slate-200">Classification</th>
+        <th class="p-3 border border-slate-200">Health Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-red-700">&lt; 10 ng/mL</td>
+        <td class="p-3 border border-slate-200">Severe Deficiency</td>
+        <td class="p-3 border border-slate-200">High osteomalacia risk, rapid bone loss, chronic fatigue.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-amber-700">10 – 20 ng/mL</td>
+        <td class="p-3 border border-slate-200">Deficiency</td>
+        <td class="p-3 border border-slate-200">Impaired calcium uptake, frequent viral infections, joint stiffness.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-emerald-700">30 – 60 ng/mL</td>
+        <td class="p-3 border border-slate-200">Optimal Sufficiency</td>
+        <td class="p-3 border border-slate-200">Ideal range for bone remodeling, immune resilience, and vitality.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="seven-hidden-symptoms">7 Subtle Signs of Chronic Vitamin D Deficiency</h2>
+<ul>
+  <li><strong>1. Deep Bone and Lower Back Aches:</strong> Persistent dull ache across shin bones and lumbar spine.</li>
+  <li><strong>2. Unexplained Daytime Fatigue:</strong> Impaired mitochondrial energy production in muscle tissue.</li>
+  <li><strong>3. Frequent Respiratory Infections:</strong> Impaired synthesis of antimicrobial peptides (*cathelicidin*).</li>
+  <li><strong>4. Hair Thinning:</strong> Disrupted hair follicle growth cycles.</li>
+  <li><strong>5. Low Mood & Brain Fog:</strong> Impaired serotonin synthesis in the brain.</li>
+</ul>
+
+<h2 id="how-to-correct">Safe, Evidence-Based Correction Protocols</h2>
+<p>For confirmed deficiency (&lt;20 ng/mL), physicians typically prescribe 60,000 IU of Vitamin D3 once weekly for 8 weeks with a fat-containing meal, followed by a monthly or daily maintenance dose under medical guidance.</p>
+    `
+  },
+  {
+    id: "blog-8",
+    slug: "vitamin-b12-deficiency-vegetarians",
+    title: "Vitamin B12 Deficiency in Vegetarians: Neurological Signs & Testing",
+    category: "Nutrition",
+    excerpt: "Why plant diets lack bioactive B12. Discover neurological red flags like tingling feet, macrocytic anemia, optimal pg/mL ranges, and clinical supplementation.",
+    author: "Mission100 Medical Editorial Team",
+    medicalReviewer: {
+      name: "Dr. Ritwika Saha",
+      qualification: "MBBS, MD Pharmacology",
+      specialty: "Clinical Pharmacology & Emergency Medicine"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "9 min read",
+    image: "/nurse.png",
+    imageAlt: "Vitamin B12 deficiency neurological symptoms and myelin sheath nerve health",
+    featured: false,
+    active: true,
+    primaryKeyword: "vitamin b12 deficiency symptoms in vegetarians",
+    secondaryKeywords: [
+      "normal vitamin b12 range pg ml",
+      "b12 nerve damage symptoms",
+      "vegetarian sources of vitamin b12",
+      "tingling hands feet b12",
+      "cyanocobalamin vs methylcobalamin"
+    ],
+    searchIntent: "Informational + Commercial Investigation",
+    targetAudience: "Vegetarians, vegans, elderly adults with digestive absorption issues, and patients on long-term acid-suppressing medications.",
+    keyTakeaways: [
+      "Dietary Limitation: Active Vitamin B12 is synthesized by micro-organisms and found naturally almost exclusively in animal-derived foods.",
+      "High Prevalence: Over 70% of strict vegetarians in India have sub-optimal circulating Vitamin B12 levels.",
+      "Nerve Armor: B12 is required to synthesize the myelin sheath; deficiency causes tingling hands, burning feet, and balance issues.",
+      "Optimal Blood Level: Serum B12 should be maintained between 400 and 900 pg/mL for optimal neurological protection."
+    ],
+    tableOfContents: [
+      { id: "why-vegetarians-lack-b12", title: "Why Plant Diets Lack Active Vitamin B12" },
+      { id: "b12-reference-ranges", title: "Serum Vitamin B12 Reference Ranges (pg/mL)" },
+      { id: "five-critical-symptoms", title: "5 Critical Symptoms of Vitamin B12 Deficiency" },
+      { id: "supplementation-guide", title: "Safe Supplementation: Methylcobalamin vs. Cyanocobalamin" }
+    ],
+    cta: {
+      badge: "Vitamin B12 Testing",
+      headline: "Protect Your Nervous System and Energy Levels",
+      description: "Test your Vitamin B12 and Complete Blood Count with doorstep sample collection and expert medical verification.",
+      buttonText: "Book Vitamin B12 Test",
+      buttonUrl: "/test/complete-health-checkup",
+      secondaryText: "Consult Clinical Nutritionist",
+      secondaryUrl: "/doctor-appointment"
+    },
+    faqs: [
+      {
+        question: "Can I get enough Vitamin B12 from curd (dahi) and milk?",
+        answer: "While dairy contains modest B12, the concentration is low (approx. 0.5 mcg per 100g). Meeting daily metabolic requirements purely through dairy is challenging, making supplementation advisable."
+      },
+      {
+        question: "Is methylcobalamin better than cyanocobalamin?",
+        answer: "Methylcobalamin is the bioactive coenzyme form utilized directly by the central nervous system, whereas cyanocobalamin is a synthetic precursor converted into active forms by the liver. Both are clinically effective."
+      },
+      {
+        question: "Can Vitamin B12 deficiency cause permanent nerve damage?",
+        answer: "If left untreated for years, severe B12 deficiency can cause permanent peripheral nerve demyelination. Early detection via simple blood testing completely prevents this complication."
+      }
+    ],
+    content: `
+<p>Vitamin B12 (cobalamin) is an essential water-soluble micronutrient required for DNA synthesis, red blood cell formation, and the maintenance of the protective <strong>myelin sheath</strong> surrounding your central and peripheral nerves.</p>
+
+<p>Because Vitamin B12 is synthesized exclusively by micro-organisms and found naturally almost entirely in animal-derived foods, <strong>over 70% of vegetarians in India suffer from chronic Vitamin B12 deficiency</strong>.</p>
+
+<h2 id="why-vegetarians-lack-b12">Why Plant Diets Lack Active Vitamin B12</h2>
+<p>Plant-based foods (including spirulina, fermented batters, and leafy greens) do not contain biologically active Vitamin B12 suitable for human metabolic needs. Because the liver stores several years' worth of B12, deficiency develops slowly over years.</p>
+
+<h2 id="b12-reference-ranges">Serum Vitamin B12 Reference Ranges (pg/mL)</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">Serum B12 Level</th>
+        <th class="p-3 border border-slate-200">Category</th>
+        <th class="p-3 border border-slate-200">Clinical Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-red-700">&lt; 200 pg/mL</td>
+        <td class="p-3 border border-slate-200">Deficient</td>
+        <td class="p-3 border border-slate-200">High risk of peripheral neuropathy, macrocytic anemia, memory deficits.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-amber-700">200 – 350 pg/mL</td>
+        <td class="p-3 border border-slate-200">Borderline Low</td>
+        <td class="p-3 border border-slate-200">Early subclinical nerve symptoms and daytime fatigue.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold text-emerald-700">350 – 900 pg/mL</td>
+        <td class="p-3 border border-slate-200">Normal &amp; Optimal</td>
+        <td class="p-3 border border-slate-200">Sufficient for healthy DNA synthesis and myelin sheath integrity.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="five-critical-symptoms">5 Critical Symptoms of Vitamin B12 Deficiency</h2>
+<ul>
+  <li><strong>1. Peripheral Neuropathy:</strong> "Pins and needles" tingling sensations or burning numbness in the toes and fingers.</li>
+  <li><strong>2. Macrocytic Anemia:</strong> Bone marrow produces abnormally large, immature red blood cells, causing extreme fatigue.</li>
+  <li><strong>3. Glossitis:</strong> Smooth, red, and tender tongue with loss of papillae.</li>
+  <li><strong>4. Brain Fog &amp; Memory Lapses:</strong> Difficulty with focus and word-recall.</li>
+  <li><strong>5. Elevated Homocysteine:</strong> High homocysteine damages blood vessels, increasing cardiovascular risk.</li>
+</ul>
+
+<h2 id="supplementation-guide">Safe Supplementation: Methylcobalamin vs. Cyanocobalamin</h2>
+<p>Vegetarians should take oral methylcobalamin tablets (500–1,500 mcg) daily or sublingually. For severe deficiencies (&lt;100 pg/mL), physicians may prescribe intramuscular injections to rapidly replenish liver stores.</p>
+    `
+  },
+  {
+    id: "blog-9",
+    slug: "healthspan-vs-lifespan-longevity-guide",
+    title: "Healthspan vs. Lifespan: The Science of Living 100 Years Stronger",
+    category: "Longevity",
+    excerpt: "Living to 100 is about healthspan, not just lifespan. Discover how biological age optimization, mitochondrial health, and preventive diagnostics extend vitality.",
+    author: "Mission100 Medical Board",
+    medicalReviewer: {
+      name: "Dr. Souvik Mahapatra",
+      qualification: "MBBS",
+      specialty: "Preventive Healthcare & Longevity Science"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "10 min read",
+    image: "/anti-aging.png",
+    imageAlt: "Healthspan vs lifespan concept showing cellular regeneration and biological age optimization",
+    featured: false,
+    active: true,
+    primaryKeyword: "healthspan vs lifespan",
+    secondaryKeywords: [
+      "longevity science guide",
+      "how to increase healthspan",
+      "biological age testing india",
+      "cellular aging mechanisms",
+      "living to 100 healthspan"
+    ],
+    searchIntent: "Informational + Thought Leadership",
+    targetAudience: "Adults aged 30–65, executives, health enthusiasts, and individuals aiming to retain cognitive and physical independence into their 80s and 90s.",
+    keyTakeaways: [
+      "The Healthspan Gap: Modern lifespan has doubled, but average adults spend their final 10–15 years managing chronic illness.",
+      "Biological vs. Chronological: Chronological age is calendar years; biological age reflects cellular, vascular, and DNA health.",
+      "Modifiable Hallmarks: Chronic inflammation (inflammaging), mitochondrial decline, sarcopenia, and loss of autophagy.",
+      "Longevity Pillars: Proactive diagnostics, resistance training, metabolic glucose control, deep sleep architecture, and stress modulation."
+    ],
+    tableOfContents: [
+      { id: "defining-healthspan", title: "Defining Lifespan vs. Healthspan" },
+      { id: "hallmarks-of-aging", title: "4 Modifiable Biological Hallmarks of Aging" },
+      { id: "five-longevity-pillars", title: "The 5 Pillars of the 100-Year Longevity Blueprint" },
+      { id: "measuring-bio-age", title: "How Biological Age Is Measured Today" }
+    ],
+    cta: {
+      badge: "Longevity Research Lab",
+      headline: "Discover Your Biological Age & Longevity Score",
+      description: "Join Mission100 Longevity Lab to analyze cellular repair, mitochondrial health, and inflammation markers.",
+      buttonText: "Analyze Biological Age",
+      buttonUrl: "/services/anti-aging-science",
+      secondaryText: "Longevity Modeling",
+      secondaryUrl: "/services/longevity-modeling"
+    },
+    externalLink: {
+      text: "longevity and healthspan discussions on the Young India Show",
+      url: "https://www.youtube.com/@youngindiashow",
+      note: "Explore founder and biohacking discussions on living healthier, stronger lives."
+    },
+    faqs: [
+      {
+        question: "Can biological age actually be reversed?",
+        answer: "Yes. Epigenetic DNA methylation studies confirm that intensive lifestyle interventions (anti-inflammatory nutrition, resistance exercise, stress reduction, and sleep hygiene) can reduce biological age by 2 to 5 years."
+      },
+      {
+        question: "At what age should I start focusing on longevity science?",
+        answer: "Your 30s are pivotal. Muscle protein synthesis, metabolic rates, and hormonal balances begin subtle shifts in this decade; establishing baseline diagnostic tracking in your 30s yields the highest lifetime return."
+      },
+      {
+        question: "How does Mission100 evaluate biological aging?",
+        answer: "Mission100 integrates multi-organ diagnostic biomarkers, metabolic glucose metrics, inflammatory hs-CRP scoring, and predictive longevity risk modeling."
+      }
+    ],
+    content: `
+<p>Over the past century, modern medicine and public health sanitation achieved an unprecedented feat: doubling human life expectancy. However, this increase in <strong>lifespan</strong> (the total number of years we live) has created an unintended crisis: a growing gap between lifespan and <strong>healthspan</strong> (the number of years we live free from chronic disease, physical disability, and cognitive decline).</p>
+
+<p>At Mission100, our foundational philosophy—<strong>"Live 100 Years, Live 100% Better"</strong>—redefines longevity. The goal is not merely adding years to the end of life; it is expanding your healthspan so your biological capacity matches your chronological years.</p>
+
+<h2 id="defining-healthspan">Defining Lifespan vs. Healthspan</h2>
+<ul>
+  <li><strong>Lifespan:</strong> The chronological duration between birth and death.</li>
+  <li><strong>Healthspan:</strong> The period of life during which an individual is functionally independent, metabolically healthy, cognitively sharp, and free of chronic morbidity.</li>
+  <li><strong>Biological Age:</strong> The functional health of your cells and blood vessels, measured through DNA methylation, inflammatory markers, and telomere integrity.</li>
+</ul>
+
+<h2 id="hallmarks-of-aging">4 Modifiable Biological Hallmarks of Aging</h2>
+<ul>
+  <li><strong>1. Chronic Low-Grade Inflammation ("Inflammaging"):</strong> Systemic inflammatory cytokines damage blood vessels and accelerate brain tissue aging.</li>
+  <li><strong>2. Mitochondrial Energy Decline:</strong> Sedentary routines reduce mitochondrial ATP output; Zone 2 cardiovascular exercise triggers mitochondrial renewal.</li>
+  <li><strong>3. Sarcopenia:</strong> Age-related loss of skeletal muscle armor reduces metabolic glucose clearance and increases frailty risks.</li>
+  <li><strong>4. Loss of Autophagy:</strong> Reduced cellular self-cleaning; stimulated through periodic fasting and vigorous exercise.</li>
+</ul>
+
+<h2 id="five-longevity-pillars">The 5 Pillars of the 100-Year Longevity Blueprint</h2>
+<ul>
+  <li><strong>1. Proactive Diagnostics:</strong> Track annual biomarkers decades before clinical disease develops.</li>
+  <li><strong>2. Musculoskeletal Armor:</strong> Combine resistance lifting with Zone 2 cardio to optimize VO2 max.</li>
+  <li><strong>3. Metabolic Security:</strong> Maintain stable glucose levels through whole, fiber-rich foods.</li>
+  <li><strong>4. Deep Sleep Architecture:</strong> Stage-3 NREM sleep activates the brain's glymphatic waste-clearing system.</li>
+  <li><strong>5. Stress Modulation:</strong> Parasympathetic nervous system activation through controlled breathing and community.</li>
+</ul>
+
+<h2 id="measuring-bio-age">How Biological Age Is Measured Today</h2>
+<p>Through modern biomarker scanning, telomere length tracking, and metabolic modeling, Mission100 provides individuals with actionable roadmaps to optimize their biological aging trajectory.</p>
+    `
+  },
+  {
+    id: "blog-10",
+    slug: "corporate-wellness-programs-guide",
+    title: "The Ultimate Corporate Wellness Guide: Employee Screening & ROI",
+    category: "Corporate Wellness",
+    excerpt: "How structured on-site health screening camps and monthly employee vitals reduce absenteeism, eliminate presenteeism, and generate a 3x to 5x wellness ROI.",
+    author: "Mission100 Corporate Wellness Division",
+    medicalReviewer: {
+      name: "Dr. Ritwika Saha",
+      qualification: "MBBS, MD Pharmacology",
+      specialty: "Clinical Pharmacology & Occupational Health"
+    },
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readTime: "10 min read",
+    image: "/corporate-wellness/gold-plan.jpeg",
+    imageAlt: "Corporate wellness health screening camp and employee preventive diagnostics in a modern office",
+    featured: false,
+    active: true,
+    primaryKeyword: "corporate wellness programs",
+    secondaryKeywords: [
+      "employee health checkup packages",
+      "corporate wellness benefits for employers",
+      "office health screening camps delhi",
+      "corporate health plan roi",
+      "annual employee medical checkup"
+    ],
+    searchIntent: "Commercial Investigation + B2B Informational",
+    targetAudience: "HR Directors, Corporate Wellness Coordinators, Startup Founders, and Operations Managers in Delhi NCR and across India.",
+    keyTakeaways: [
+      "Proven ROI: For every ₹1 invested in employee preventive health screenings, organizations see a ₹3 to ₹5 return in reduced absenteeism and productivity.",
+      "Insurance vs. Wellness: Group health insurance only helps after hospitalization; preventive corporate care stops illness before hospitalization.",
+      "Monthly Vitals Camps: 15-minute monthly office checkups catch hypertension and glucose spikes with zero workflow disruption.",
+      "Privacy-Compliant HR Dashboards: Employees receive private reports; HR receives aggregated workforce health risk analytics."
+    ],
+    tableOfContents: [
+      { id: "the-business-case", title: "The Business Case for Corporate Wellness" },
+      { id: "absenteeism-vs-presenteeism", title: "Absenteeism vs. Presenteeism Costs" },
+      { id: "three-tier-architecture", title: "The 3-Tier Corporate Care Framework" },
+      { id: "mission100-plans-comparison", title: "Mission100 Corporate Wellness Tiers (Free, Silver, Gold)" },
+      { id: "tax-and-implementation", title: "Tax Deductions & Zero-Friction Onboarding" }
+    ],
+    cta: {
+      badge: "B2B Corporate Care",
+      headline: "Activate Preventive Healthcare for Your Team",
+      description: "Equip your workforce with on-site monthly vitals camps, annual diagnostic checkups, and privacy-compliant HR dashboards.",
+      buttonText: "Explore Corporate Wellness",
+      buttonUrl: "/corporate-membership",
+      secondaryText: "Compare Corporate Tiers",
+      secondaryUrl: "/buy-corporate-membership"
+    },
+    externalLink: {
+      text: "workplace culture and leadership health on Young India Show",
+      url: "https://www.linkedin.com/company/young-india-show/",
+      note: "Explore founder interviews on building healthy, sustainable organizational cultures."
+    },
+    faqs: [
+      {
+        question: "Does the Free Corporate Starter Plan have hidden costs?",
+        answer: "No. The Mission100 Free Starter Plan is completely free (₹0 subscription) for eligible startups, providing 12 monthly on-site vitals checkups and digital logs with zero administrative setup fees."
+      },
+      {
+        question: "How is employee medical data privacy protected?",
+        answer: "All individual blood reports and diagnostic results are delivered privately and securely directly to the employee. HR teams receive only aggregated, anonymized group health trend dashboards."
+      },
+      {
+        question: "Can corporate health checkup expenses be claimed under company tax deductions?",
+        answer: "Yes. Corporate wellness and employee health screening expenses are fully deductible as legitimate business operational expenses under standard corporate tax guidelines."
+      }
+    ],
+    content: `
+<p>In the modern knowledge economy, an organization’s most valuable capital is its human capital. Yet, workplace reality across Indian enterprises presents a sobering challenge: extended desk hours, sedentary commutes, continuous screen exposure, and high psychological stress have created an epidemic of lifestyle-related illnesses among corporate employees.</p>
+
+<p>According to ASSOCHAM and WHO workplace health studies, non-communicable lifestyle diseases account for over <strong>65% of preventable employee absenteeism</strong> and an even costlier issue: <strong>presenteeism</strong> (employees physically at work but operating at diminished capacity due to unmanaged health issues).</p>
+
+<h2 id="the-business-case">The Business Case for Corporate Wellness</h2>
+<p>For every ₹1 invested in comprehensive employee preventive healthcare, organizations see an average return of <strong>₹3 to ₹5</strong> in reduced sick leaves, improved retention, and enhanced team productivity.</p>
+
+<h2 id="absenteeism-vs-presenteeism">Absenteeism vs. Presenteeism Costs</h2>
+<p>While absenteeism represents lost workdays, presenteeism costs organizations up to three times more in preventable cognitive errors, burnout, and reduced output.</p>
+
+<h2 id="three-tier-architecture">The 3-Tier Corporate Care Framework</h2>
+<ul>
+  <li><strong>Tier 1: Monthly Baseline Monitoring:</strong> 12 monthly on-site office visits checking Blood Pressure, Blood Sugar, SpO2, and BMI with zero operational friction.</li>
+  <li><strong>Tier 2: Annual Diagnostic Deep-Dive:</strong> Comprehensive 60+ parameter blood checkups and resting ECGs conducted on-site or via doorstep collections.</li>
+  <li><strong>Tier 3: Lifestyle &amp; Executive Resilience:</strong> 1-on-1 Clinical Dietitian consultations, tele-doctor priority lines, and executive stress management workshops.</li>
+</ul>
+
+<h2 id="mission100-plans-comparison">Mission100 Corporate Wellness Tiers (Free, Silver, Gold)</h2>
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+    <thead>
+      <tr class="bg-slate-100 text-slate-800">
+        <th class="p-3 border border-slate-200">Plan Tier</th>
+        <th class="p-3 border border-slate-200">Pricing</th>
+        <th class="p-3 border border-slate-200">Key Features Included</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Free Wellness Starter</td>
+        <td class="p-3 border border-slate-200">₹0 / Employee</td>
+        <td class="p-3 border border-slate-200">12 monthly on-site health checkups (BP, Sugar, SpO2), digital logs, doctor referral lines.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Silver Corporate Care</td>
+        <td class="p-3 border border-slate-200">₹999 / Emp / Year</td>
+        <td class="p-3 border border-slate-200">1 Annual Full Body Blood Checkup + 12 monthly office health checkups + tele-doctor consults.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border border-slate-200 font-bold">Gold Corporate Care</td>
+        <td class="p-3 border border-slate-200">₹1,999 / Emp / Year</td>
+        <td class="p-3 border border-slate-200">1 Heart ECG + 1 Full Body Checkup + 12 Monthly Visits + Dietitian Consults + HR Dashboard.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="tax-and-implementation">Tax Deductions &amp; Zero-Friction Onboarding</h2>
+<p>Corporate wellness packages are fully tax-deductible as business operational expenses with standard GST invoicing. Digital onboarding takes less than 24 hours.</p>
+    `
+  }
+];
+
+const targetPath = path.join(process.cwd(), 'data', 'blogs.json');
+fs.writeFileSync(targetPath, JSON.stringify(blogs, null, 2), 'utf-8');
+console.log(`Successfully written ${blogs.length} articles to ${targetPath}`);
