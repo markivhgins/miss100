@@ -58,8 +58,8 @@ function AppointmentFormContent() {
   const contactNo = watch("contactNo");
 
   const locations = {
-    "Delhi": ["Delhi"],
-    "Uttar Pradesh": ["Noida", "Greater Noida"]
+    "Delhi": ["Delhi", "New Delhi"],
+    "Uttar Pradesh": ["Noida", "Greater Noida", "Ghaziabad"]
   };
 
   const availableCities = selectedState ? locations[selectedState] : [];
@@ -386,7 +386,7 @@ function AppointmentFormContent() {
             </div>
             <div>
               <label className="block text-sm font-bold text-slate-700 mb-1">City *</label>
-              <select {...register("city", { required: "City selection required" })} disabled={selectedState === "Delhi"} className="w-full p-4 bg-slate-50 border rounded-2xl outline-none disabled:opacity-60 border-slate-200">
+              <select {...register("city", { required: "City selection required" })} disabled={!selectedState} className="w-full p-4 bg-slate-50 border rounded-2xl outline-none disabled:opacity-60 border-slate-200">
                 <option value="">Select City</option>
                 {availableCities.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
