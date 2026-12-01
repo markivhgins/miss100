@@ -16,13 +16,13 @@ const formattedPrivateKey = rawKey.replace(/"/g, '').replace(/\\n/g, '\n').trim(
 
 // 3. Connect to Google Sheets using the cleanly decoded key
 const serviceAccountAuth = new JWT({
-  email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL.trim(),
+  email: (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '').trim(),
   key: formattedPrivateKey,
   scopes: ['https://www.googleapis.com/auth/spreadsheets'],
 });
 
 // Create an instance of the document helper
-const doc = new GoogleSpreadsheet(process.env.GOOGLE_SHEET_ID.trim(), serviceAccountAuth);
+const doc = new GoogleSpreadsheet((process.env.GOOGLE_SHEET_ID || 'placeholder').trim(), serviceAccountAuth);
 
 // Initialize Nodemailer Transporter using your environment details
 const transporter = nodemailer.createTransport({
