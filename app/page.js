@@ -1,6 +1,5 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutUs";
 
 // PERFORMANCE: Dynamic imports ensure these only load when needed
@@ -34,7 +33,17 @@ const Faq = dynamic(() => import("@/components/Faq"));
 export default function Home() {
   return (
     <>
-      <HeroSection />
+      <section className="relative w-full overflow-hidden bg-[#0b4f6c]">
+        <Image
+          src="/hero-banner.png"
+          alt="Health care at your home - Modern Era of Hospital"
+          width={1920}
+          height={1080}
+          priority
+          sizes="100vw"
+          className="w-full h-auto block"
+        />
+      </section>
 
       <AboutSection />
       <DoctorSection />

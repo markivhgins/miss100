@@ -16,17 +16,6 @@ export default function HospitalPopup() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        closePopup();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
-
   const closePopup = () => {
     setIsOpen(false);
     window.hasSeenPopupInThisTab = true;
@@ -41,37 +30,48 @@ export default function HospitalPopup() {
   if (!isOpen) return null;
 
   return (  
-    <div
-      onClick={closePopup}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[90vh] transform transition-all flex flex-col gap-3"
-      >
-        {/* Top Right Close 'X' Button - always visible inside viewport */}
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      
+      {/* 
+        ===================================================================
+        HOW TO ADJUST THE OVERALL POPUP SIZE:
+        Find "max-w-3xl" below and change it to:
+        - max-w-md   (Smallest)
+        - max-w-lg   (Small)
+        - max-w-xl   (Medium)
+        - max-w-2xl  (Large)
+        - max-w-3xl  (Extra Large - Current)
+        - max-w-5xl  (Massive)
+        - max-w-[800px] (Custom exact pixel size)
+        ===================================================================
+      */}
+      <div className="relative w-full max-w-3xl transform transition-all flex flex-col gap-4">
+        
+        {/* Top Right Close 'X' Button 
+            Moved slightly higher and to the right so it floats nicely
+        */}
         <button 
           onClick={closePopup}
-          className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-gray-700 hover:bg-gray-200 hover:text-gray-900 text-2xl font-bold shadow-lg transition-colors"
+          className="absolute -top-4 -right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-gray-600 hover:bg-gray-200 hover:text-gray-900 text-2xl font-bold shadow-lg transition-colors"
           aria-label="Close popup"
         >
           &times;
         </button>
 
-        {/* Image Container */}
+        {/* Image Container (White background is restricted ONLY to the image) */}
         <div className="w-full bg-white rounded-xl overflow-hidden shadow-2xl">
           {/* DESKTOP / LAPTOP IMAGE */}
           <img 
             src="/popup-image/popup11.png" 
             alt="Mission 100 Hospital Free Health Checkup" 
-            className="hidden md:block w-full max-h-[70vh] object-contain mx-auto"
+            className="hidden md:block w-full h-auto object-contain"
           />
 
           {/* MOBILE / TABLET IMAGE */}
           <img 
             src="/popup-image/popup22.png" 
             alt="Mission 100 Hospital Free Health Checkup - Mobile" 
-            className="block md:hidden w-full max-h-[70vh] object-contain mx-auto"
+            className="block md:hidden w-full h-auto object-contain"
           />
         </div>
 

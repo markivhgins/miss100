@@ -17,15 +17,15 @@ import {
   UserCheck
 } from "lucide-react";
 
-// Updated categories representing the clinical and wellness ecosystem
+// Updated categories representing the wellness ecosystem
 const categories = [
-  { id: "all", label: "✨ All Medical Experts" },
-  { id: "General Physician", label: "🩺 General Physicians & Doctors" },
-  { id: "Dietitian", label: "🥗 Clinical Dietitians" },
-  { id: "Nutritionist", label: "🍎 Medical Nutritionists" },
-  { id: "Fitness Coach", label: "💪 Physical & Rehab Coaches" },
-  { id: "Gym Trainer", label: "🏋️ Fitness Trainers" },
-  { id: "Yoga Instructor", label: "🧘 Wellness & Yoga Instructors" },
+  { id: "all", label: "✨ All Experts" },
+  { id: "General Physician", label: "🩺 General Physician" },
+  { id: "Gym Trainer", label: "❤️ Gym Trainer" },
+  { id: "Dietitian", label: "🥗 Dietitian" },
+  { id: "Nutritionist", label: "🍎 Nutritionist" },
+  { id: "Fitness Coach", label: "💪 Fitness Coach" },
+  { id: "Yoga Instructor", label: "🧘 Yoga Instructor" },
 ];
 
 // Reusable Specialty/Category Button
@@ -162,13 +162,13 @@ const DoctorSection = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div className="space-y-2">
             <span className="text-green-600 font-bold uppercase tracking-widest text-xs md:text-[14px]">
-              Clinical & Wellness Faculty
+              Ecosystem Experts
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Meet Our <span className="text-green-600">Doctors & Specialists</span>
+              Meet Our <span className="text-green-600">Experts</span>
             </h2>
             <p className="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed">
-              Certified physicians, clinical nutritionists, and healthcare experts dedicated to helping you live 100 healthy years through proactive medicine.
+              Doctors, nutritionists, fitness coaches and wellness experts dedicated to helping you live healthier, longer and better.
             </p>
           </div>
           
