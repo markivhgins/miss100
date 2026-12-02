@@ -1,7 +1,16 @@
+// Prevent Turbopack/Next.js from spawning 40+ worker threads on shared Hostinger containers
+process.env.TOKIO_WORKER_THREADS = process.env.TOKIO_WORKER_THREADS || "2";
+process.env.RAYON_NUM_THREADS = process.env.RAYON_NUM_THREADS || "2";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
   serverExternalPackages: ["pdfkit"],
+  experimental: {
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2,
+    staticGenerationMinPagesPerWorker: 100,
+  },
 
   images: {
     // This resolves the quality errors we fixed earlier
